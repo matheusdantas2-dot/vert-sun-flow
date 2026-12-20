@@ -1145,6 +1145,15 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      abrir_proposta_compartilhada: {
+        Args: {
+          p_ip: string
+          p_referer: string
+          p_token: string
+          p_user_agent: string
+        }
+        Returns: Json
+      }
       get_projeto_publico: { Args: { p_token: string }; Returns: Json }
       has_role: {
         Args: {
