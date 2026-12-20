@@ -9,83 +9,33 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as ResetPasswordRouteImport } from './routes/reset-password'
-import { Route as RelatoriosRouteImport } from './routes/relatorios'
-import { Route as RecuperarSenhaRouteImport } from './routes/recuperar-senha'
-import { Route as ProdutosRouteImport } from './routes/produtos'
-import { Route as PipelineRouteImport } from './routes/pipeline'
-import { Route as LoginRouteImport } from './routes/login'
-import { Route as HomologacoesRouteImport } from './routes/homologacoes'
-import { Route as FinanceiroRouteImport } from './routes/financeiro'
-import { Route as EngenhariaRouteImport } from './routes/engenharia'
-import { Route as ConfiguracoesRouteImport } from './routes/configuracoes'
-import { Route as CadastroRouteImport } from './routes/cadastro'
-import { Route as AgendaRouteImport } from './routes/agenda'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as PropostasIndexRouteImport } from './routes/propostas.index'
-import { Route as PipelineIndexRouteImport } from './routes/pipeline.index'
+import { Route as AgendaRouteImport } from './routes/agenda'
+import { Route as CadastroRouteImport } from './routes/cadastro'
+import { Route as ConfiguracoesRouteImport } from './routes/configuracoes'
+import { Route as EngenhariaRouteImport } from './routes/engenharia'
+import { Route as FinanceiroRouteImport } from './routes/financeiro'
+import { Route as HomologacoesRouteImport } from './routes/homologacoes'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as PipelineRouteImport } from './routes/pipeline'
+import { Route as ProdutosRouteImport } from './routes/produtos'
+import { Route as RecuperarSenhaRouteImport } from './routes/recuperar-senha'
+import { Route as RelatoriosRouteImport } from './routes/relatorios'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as ClientesIndexRouteImport } from './routes/clientes.index'
-import { Route as PropostasNovaRouteImport } from './routes/propostas.nova'
-import { Route as PropostasIdRouteImport } from './routes/propostas.$id'
-import { Route as HomologacaoTokenRouteImport } from './routes/homologacao.$token'
 import { Route as ClientesIdRouteImport } from './routes/clientes.$id'
-import { Route as PipelineCardCardIdRouteImport } from './routes/pipeline.card.$cardId'
+import { Route as HomologacaoTokenRouteImport } from './routes/homologacao.$token'
+import { Route as PipelineIndexRouteImport } from './routes/pipeline.index'
+import { Route as PropostasIndexRouteImport } from './routes/propostas.index'
+import { Route as PropostasIdRouteImport } from './routes/propostas.$id'
+import { Route as PropostasNovaRouteImport } from './routes/propostas.nova'
 import { Route as ClienteAcompanhamentoTokenRouteImport } from './routes/cliente.acompanhamento.$token'
+import { Route as PipelineCardCardIdRouteImport } from './routes/pipeline.card.$cardId'
 import { Route as ApiPublicPTokenRouteImport } from './routes/api/public/p.$token'
 
-const ResetPasswordRoute = ResetPasswordRouteImport.update({
-  id: '/reset-password',
-  path: '/reset-password',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const RelatoriosRoute = RelatoriosRouteImport.update({
-  id: '/relatorios',
-  path: '/relatorios',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const RecuperarSenhaRoute = RecuperarSenhaRouteImport.update({
-  id: '/recuperar-senha',
-  path: '/recuperar-senha',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ProdutosRoute = ProdutosRouteImport.update({
-  id: '/produtos',
-  path: '/produtos',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PipelineRoute = PipelineRouteImport.update({
-  id: '/pipeline',
-  path: '/pipeline',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const LoginRoute = LoginRouteImport.update({
-  id: '/login',
-  path: '/login',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const HomologacoesRoute = HomologacoesRouteImport.update({
-  id: '/homologacoes',
-  path: '/homologacoes',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const FinanceiroRoute = FinanceiroRouteImport.update({
-  id: '/financeiro',
-  path: '/financeiro',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const EngenhariaRoute = EngenhariaRouteImport.update({
-  id: '/engenharia',
-  path: '/engenharia',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ConfiguracoesRoute = ConfiguracoesRouteImport.update({
-  id: '/configuracoes',
-  path: '/configuracoes',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const CadastroRoute = CadastroRouteImport.update({
-  id: '/cadastro',
-  path: '/cadastro',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AgendaRoute = AgendaRouteImport.update({
@@ -93,39 +43,64 @@ const AgendaRoute = AgendaRouteImport.update({
   path: '/agenda',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const CadastroRoute = CadastroRouteImport.update({
+  id: '/cadastro',
+  path: '/cadastro',
   getParentRoute: () => rootRouteImport,
 } as any)
-const PropostasIndexRoute = PropostasIndexRouteImport.update({
-  id: '/propostas/',
-  path: '/propostas/',
+const ConfiguracoesRoute = ConfiguracoesRouteImport.update({
+  id: '/configuracoes',
+  path: '/configuracoes',
   getParentRoute: () => rootRouteImport,
 } as any)
-const PipelineIndexRoute = PipelineIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => PipelineRoute,
+const EngenhariaRoute = EngenhariaRouteImport.update({
+  id: '/engenharia',
+  path: '/engenharia',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FinanceiroRoute = FinanceiroRouteImport.update({
+  id: '/financeiro',
+  path: '/financeiro',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HomologacoesRoute = HomologacoesRouteImport.update({
+  id: '/homologacoes',
+  path: '/homologacoes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PipelineRoute = PipelineRouteImport.update({
+  id: '/pipeline',
+  path: '/pipeline',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProdutosRoute = ProdutosRouteImport.update({
+  id: '/produtos',
+  path: '/produtos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RecuperarSenhaRoute = RecuperarSenhaRouteImport.update({
+  id: '/recuperar-senha',
+  path: '/recuperar-senha',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RelatoriosRoute = RelatoriosRouteImport.update({
+  id: '/relatorios',
+  path: '/relatorios',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const ClientesIndexRoute = ClientesIndexRouteImport.update({
   id: '/clientes/',
   path: '/clientes/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PropostasNovaRoute = PropostasNovaRouteImport.update({
-  id: '/propostas/nova',
-  path: '/propostas/nova',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PropostasIdRoute = PropostasIdRouteImport.update({
-  id: '/propostas/$id',
-  path: '/propostas/$id',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const HomologacaoTokenRoute = HomologacaoTokenRouteImport.update({
-  id: '/homologacao/$token',
-  path: '/homologacao/$token',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ClientesIdRoute = ClientesIdRouteImport.update({
@@ -133,10 +108,30 @@ const ClientesIdRoute = ClientesIdRouteImport.update({
   path: '/clientes/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
-const PipelineCardCardIdRoute = PipelineCardCardIdRouteImport.update({
-  id: '/card/$cardId',
-  path: '/card/$cardId',
+const HomologacaoTokenRoute = HomologacaoTokenRouteImport.update({
+  id: '/homologacao/$token',
+  path: '/homologacao/$token',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PipelineIndexRoute = PipelineIndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => PipelineRoute,
+} as any)
+const PropostasIndexRoute = PropostasIndexRouteImport.update({
+  id: '/propostas/',
+  path: '/propostas/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PropostasIdRoute = PropostasIdRouteImport.update({
+  id: '/propostas/$id',
+  path: '/propostas/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PropostasNovaRoute = PropostasNovaRouteImport.update({
+  id: '/propostas/nova',
+  path: '/propostas/nova',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const ClienteAcompanhamentoTokenRoute =
   ClienteAcompanhamentoTokenRouteImport.update({
@@ -144,6 +139,11 @@ const ClienteAcompanhamentoTokenRoute =
     path: '/cliente/acompanhamento/$token',
     getParentRoute: () => rootRouteImport,
   } as any)
+const PipelineCardCardIdRoute = PipelineCardCardIdRouteImport.update({
+  id: '/card/$cardId',
+  path: '/card/$cardId',
+  getParentRoute: () => PipelineRoute,
+} as any)
 const ApiPublicPTokenRoute = ApiPublicPTokenRouteImport.update({
   id: '/api/public/p/$token',
   path: '/api/public/p/$token',
@@ -328,81 +328,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/reset-password': {
-      id: '/reset-password'
-      path: '/reset-password'
-      fullPath: '/reset-password'
-      preLoaderRoute: typeof ResetPasswordRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/relatorios': {
-      id: '/relatorios'
-      path: '/relatorios'
-      fullPath: '/relatorios'
-      preLoaderRoute: typeof RelatoriosRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/recuperar-senha': {
-      id: '/recuperar-senha'
-      path: '/recuperar-senha'
-      fullPath: '/recuperar-senha'
-      preLoaderRoute: typeof RecuperarSenhaRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/produtos': {
-      id: '/produtos'
-      path: '/produtos'
-      fullPath: '/produtos'
-      preLoaderRoute: typeof ProdutosRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/pipeline': {
-      id: '/pipeline'
-      path: '/pipeline'
-      fullPath: '/pipeline'
-      preLoaderRoute: typeof PipelineRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/login': {
-      id: '/login'
-      path: '/login'
-      fullPath: '/login'
-      preLoaderRoute: typeof LoginRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/homologacoes': {
-      id: '/homologacoes'
-      path: '/homologacoes'
-      fullPath: '/homologacoes'
-      preLoaderRoute: typeof HomologacoesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/financeiro': {
-      id: '/financeiro'
-      path: '/financeiro'
-      fullPath: '/financeiro'
-      preLoaderRoute: typeof FinanceiroRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/engenharia': {
-      id: '/engenharia'
-      path: '/engenharia'
-      fullPath: '/engenharia'
-      preLoaderRoute: typeof EngenhariaRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/configuracoes': {
-      id: '/configuracoes'
-      path: '/configuracoes'
-      fullPath: '/configuracoes'
-      preLoaderRoute: typeof ConfiguracoesRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/cadastro': {
-      id: '/cadastro'
-      path: '/cadastro'
-      fullPath: '/cadastro'
-      preLoaderRoute: typeof CadastroRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/agenda': {
@@ -412,53 +342,88 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AgendaRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/cadastro': {
+      id: '/cadastro'
+      path: '/cadastro'
+      fullPath: '/cadastro'
+      preLoaderRoute: typeof CadastroRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/propostas/': {
-      id: '/propostas/'
-      path: '/propostas'
-      fullPath: '/propostas/'
-      preLoaderRoute: typeof PropostasIndexRouteImport
+    '/configuracoes': {
+      id: '/configuracoes'
+      path: '/configuracoes'
+      fullPath: '/configuracoes'
+      preLoaderRoute: typeof ConfiguracoesRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/pipeline/': {
-      id: '/pipeline/'
-      path: '/'
-      fullPath: '/pipeline/'
-      preLoaderRoute: typeof PipelineIndexRouteImport
-      parentRoute: typeof PipelineRoute
+    '/engenharia': {
+      id: '/engenharia'
+      path: '/engenharia'
+      fullPath: '/engenharia'
+      preLoaderRoute: typeof EngenhariaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/financeiro': {
+      id: '/financeiro'
+      path: '/financeiro'
+      fullPath: '/financeiro'
+      preLoaderRoute: typeof FinanceiroRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/homologacoes': {
+      id: '/homologacoes'
+      path: '/homologacoes'
+      fullPath: '/homologacoes'
+      preLoaderRoute: typeof HomologacoesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pipeline': {
+      id: '/pipeline'
+      path: '/pipeline'
+      fullPath: '/pipeline'
+      preLoaderRoute: typeof PipelineRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/produtos': {
+      id: '/produtos'
+      path: '/produtos'
+      fullPath: '/produtos'
+      preLoaderRoute: typeof ProdutosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/recuperar-senha': {
+      id: '/recuperar-senha'
+      path: '/recuperar-senha'
+      fullPath: '/recuperar-senha'
+      preLoaderRoute: typeof RecuperarSenhaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/relatorios': {
+      id: '/relatorios'
+      path: '/relatorios'
+      fullPath: '/relatorios'
+      preLoaderRoute: typeof RelatoriosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/clientes/': {
       id: '/clientes/'
       path: '/clientes'
       fullPath: '/clientes/'
       preLoaderRoute: typeof ClientesIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/propostas/nova': {
-      id: '/propostas/nova'
-      path: '/propostas/nova'
-      fullPath: '/propostas/nova'
-      preLoaderRoute: typeof PropostasNovaRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/propostas/$id': {
-      id: '/propostas/$id'
-      path: '/propostas/$id'
-      fullPath: '/propostas/$id'
-      preLoaderRoute: typeof PropostasIdRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/homologacao/$token': {
-      id: '/homologacao/$token'
-      path: '/homologacao/$token'
-      fullPath: '/homologacao/$token'
-      preLoaderRoute: typeof HomologacaoTokenRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/clientes/$id': {
@@ -468,12 +433,40 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ClientesIdRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/pipeline/card/$cardId': {
-      id: '/pipeline/card/$cardId'
-      path: '/card/$cardId'
-      fullPath: '/pipeline/card/$cardId'
-      preLoaderRoute: typeof PipelineCardCardIdRouteImport
+    '/homologacao/$token': {
+      id: '/homologacao/$token'
+      path: '/homologacao/$token'
+      fullPath: '/homologacao/$token'
+      preLoaderRoute: typeof HomologacaoTokenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pipeline/': {
+      id: '/pipeline/'
+      path: '/'
+      fullPath: '/pipeline/'
+      preLoaderRoute: typeof PipelineIndexRouteImport
       parentRoute: typeof PipelineRoute
+    }
+    '/propostas/': {
+      id: '/propostas/'
+      path: '/propostas'
+      fullPath: '/propostas/'
+      preLoaderRoute: typeof PropostasIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/propostas/$id': {
+      id: '/propostas/$id'
+      path: '/propostas/$id'
+      fullPath: '/propostas/$id'
+      preLoaderRoute: typeof PropostasIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/propostas/nova': {
+      id: '/propostas/nova'
+      path: '/propostas/nova'
+      fullPath: '/propostas/nova'
+      preLoaderRoute: typeof PropostasNovaRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/cliente/acompanhamento/$token': {
       id: '/cliente/acompanhamento/$token'
@@ -481,6 +474,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/cliente/acompanhamento/$token'
       preLoaderRoute: typeof ClienteAcompanhamentoTokenRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/pipeline/card/$cardId': {
+      id: '/pipeline/card/$cardId'
+      path: '/card/$cardId'
+      fullPath: '/pipeline/card/$cardId'
+      preLoaderRoute: typeof PipelineCardCardIdRouteImport
+      parentRoute: typeof PipelineRoute
     }
     '/api/public/p/$token': {
       id: '/api/public/p/$token'
