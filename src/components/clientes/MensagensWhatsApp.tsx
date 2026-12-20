@@ -1,7 +1,6 @@
 import { useMemo, useState } from "react";
-import { Copy, MessageCircle, Sparkles, Send, CalendarPlus, Loader2, Check } from "lucide-react";
+import { Copy, MessageCircle, Send, CalendarPlus, Check } from "lucide-react";
 import { toast } from "sonner";
-import { supabase } from "@/integrations/supabase/client";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { brl } from "@/lib/format";
 import { dimensionarSistema, tabelaPrice, calcularEconomia, projecao20Anos } from "@/lib/finance";
@@ -9,13 +8,6 @@ import { useAddInteracao } from "@/lib/interacoes.api";
 import type { Cliente } from "@/lib/types";
 
 type AbaId = "primeiro" | "followup" | "proposta" | "fechamento" | "reativacao" | "posvenda";
-type EstiloIA =
-  | "consultivo"
-  | "urgente"
-  | "economico"
-  | "premium"
-  | "objecao_financiamento"
-  | "recuperacao";
 
 const ABAS: { id: AbaId; label: string }[] = [
   { id: "primeiro", label: "Primeiro contato" },
@@ -24,15 +16,6 @@ const ABAS: { id: AbaId; label: string }[] = [
   { id: "fechamento", label: "Fechamento" },
   { id: "reativacao", label: "Reativação" },
   { id: "posvenda", label: "Pós-venda" },
-];
-
-const ESTILOS: { id: EstiloIA; label: string }[] = [
-  { id: "consultivo", label: "Consultivo" },
-  { id: "urgente", label: "Urgente" },
-  { id: "economico", label: "Econômico" },
-  { id: "premium", label: "Premium" },
-  { id: "objecao_financiamento", label: "Objeção financiamento" },
-  { id: "recuperacao", label: "Recuperação de lead" },
 ];
 
 function primeiroNome(nome: string) {
@@ -106,8 +89,6 @@ Conhece alguém que também quer reduzir a conta de luz?`,
 
   const [aba, setAba] = useState<AbaId>("primeiro");
   const [textos, setTextos] = useState<Record<AbaId, string>>(templates);
-  const [estilo, setEstilo] = useState<EstiloIA>("consultivo");
-  const [gerando, setGerando] = useState(false);
   const [copiado, setCopiado] = useState(false);
   const addInteracao = useAddInteracao();
 
@@ -151,39 +132,6 @@ Conhece alguém que também quer reduzir a conta de luz?`,
     );
   };
 
-  const gerarComIA = async () => {
-    setGerando(true);
-    try {
-      const { data, error } = await supabase.functions.invoke("whatsapp-sugestao", {
-        body: {
-          estilo,
-          cliente: {
-            nome: dados.nome,
-            cidade: dados.cidade,
-            valorConta: dados.valorConta,
-            economiaMes: dados.economiaMes,
-            parcela: dados.parcela,
-            potenciaKwp: dados.potenciaKwp,
-            gastoAnual: dados.gastoAnual,
-            economia25Anos: dados.economia25Anos,
-          },
-          contexto: `Aba atual: ${ABAS.find((a) => a.id === aba)?.label}`,
-        },
-      });
-      if (error) throw error;
-      if (data?.mensagem) {
-        setTexto(data.mensagem);
-        toast.success("Mensagem gerada pela IA");
-      } else if (data?.error) {
-        toast.error(data.error);
-      }
-    } catch (e) {
-      toast.error("Falha ao gerar mensagem: " + (e as Error).message);
-    } finally {
-      setGerando(false);
-    }
-  };
-
   const restaurarTemplate = () => setTexto(templates[aba]);
 
   return (
@@ -196,7 +144,7 @@ Conhece alguém que também quer reduzir a conta de luz?`,
           <div>
             <h2 className="font-display font-bold text-base leading-none">Mensagens prontas</h2>
             <p className="text-[11px] text-muted-foreground mt-0.5">
-              Templates personalizados + IA para WhatsApp
+              Templates personalizados para WhatsApp
             </p>
           </div>
         </div>
@@ -221,27 +169,7 @@ Conhece alguém que também quer reduzir a conta de luz?`,
               <Info label="Sistema" value={`${dados.potenciaKwp.toFixed(2)} kWp`} />
             </div>
 
-            {/* IA controls */}
-            <div className="flex items-center gap-2 flex-wrap p-2 rounded-lg bg-vert-soft/40 border border-vert-soft">
-              <Sparkles className="h-4 w-4 text-vert" />
-              <span className="text-xs font-semibold text-vert-dark">Estilo IA:</span>
-              <select
-                value={estilo}
-                onChange={(e) => setEstilo(e.target.value as EstiloIA)}
-                className="text-xs bg-card border border-border rounded-md px-2 py-1"
-              >
-                {ESTILOS.map((e) => (
-                  <option key={e.id} value={e.id}>{e.label}</option>
-                ))}
-              </select>
-              <button
-                onClick={gerarComIA}
-                disabled={gerando}
-                className="ml-auto inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-vert text-white text-xs font-semibold hover:opacity-90 disabled:opacity-50"
-              >
-                {gerando ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Sparkles className="h-3.5 w-3.5" />}
-                Gerar com IA
-              </button>
+            <div className="flex justify-end">
               <button
                 onClick={restaurarTemplate}
                 className="text-[11px] text-muted-foreground hover:text-vert underline"

@@ -1153,6 +1153,21 @@ export type Database = {
         }
         Returns: boolean
       }
+      homologacao_atualizar_dados: {
+        Args: { p_dados: Json; p_token: string }
+        Returns: undefined
+      }
+      homologacao_enviar_documento: {
+        Args: {
+          p_doc_id: string
+          p_nome: string
+          p_path: string
+          p_token: string
+        }
+        Returns: undefined
+      }
+      homologacao_publica: { Args: { p_token: string }; Returns: Json }
+      homologacao_token_valido: { Args: { p_token: string }; Returns: boolean }
       is_staff: { Args: { _user_id: string }; Returns: boolean }
       sincronizar_card_com_propostas: {
         Args: { p_cliente_id: string }

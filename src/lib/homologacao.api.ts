@@ -135,11 +135,7 @@ export function useHomologacaoByToken(token: string | undefined) {
     enabled: !!token,
     queryFn: async (): Promise<HomologacaoProcesso | null> => {
       if (!token) return null;
-      const { data, error } = await supabase
-        .from(TBL)
-        .select("*")
-        .eq("token", token)
-        .maybeSingle();
+      const { data, error } = await supabase.rpc("homologacao_publica" as never, { p_token: token } as never);
       if (error) throw error;
       return data ? fromDb(data as unknown as DbRow) : null;
     },
@@ -206,10 +202,11 @@ export function useUpdateHomologacaoByToken() {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: async ({ token, patch }: { token: string; patch: Partial<HomologacaoProcesso> }) => {
-      const { error } = await supabase
-        .from(TBL)
-        .update(toDb(patch) as never)
-        .eq("token", token);
+      const dados = (patch as { dadosCliente?: Record<string, unknown> }).dadosCliente ?? {};
+      const { error } = await supabase.rpc(
+        "homologacao_atualizar_dados" as never,
+        { p_token: token, p_dados: dados } as never,
+      );
       if (error) throw error;
     },
     onSuccess: () => qc.invalidateQueries({ queryKey: ["homologacao_token"] }),
@@ -231,33 +228,22 @@ export function useUploadDocHomologacao() {
       const ext = args.file.name.split(".").pop() || "bin";
       const safe = args.file.name.replace(/[^a-zA-Z0-9._-]/g, "_").slice(0, 60);
       const path = `${args.token}/${args.docId}-${Date.now()}.${ext}.${safe}`;
+
+      // upsert: false (o caminho já tem timestamp); anônimo não tem SELECT no storage
       const up = await supabase.storage
         .from("homologacao-docs")
-        .upload(path, args.file, { contentType: args.file.type || undefined, upsert: true });
+        .upload(path, args.file, { contentType: args.file.type || undefined, upsert: false });
       if (up.error) throw up.error;
 
-      const novos = args.documentos.map((d) =>
-        d.id === args.docId
-          ? {
-              ...d,
-              status: "recebido" as const,
-              arquivoPath: path,
-              arquivoNome: args.file.name,
-              enviadoEm: new Date().toISOString(),
-              observacao: undefined,
-            }
-          : d,
+      const { error } = await supabase.rpc(
+        "homologacao_enviar_documento" as never,
+        { p_token: args.token, p_doc_id: args.docId, p_path: path, p_nome: args.file.name } as never,
       );
-      const { error } = await supabase
-        .from(TBL)
-        .update({ documentos: novos } as never)
-        .eq("token", args.token);
       if (error) throw error;
-      return novos;
-    },
-    onSuccess: () => {
+
       qc.invalidateQueries({ queryKey: ["homologacao_token"] });
       qc.invalidateQueries({ queryKey: ["homologacoes"] });
+      return null;
     },
   });
 }
