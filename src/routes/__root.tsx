@@ -24,7 +24,7 @@ const PUBLIC_PREFIXES = [
 ];
 
 function isPublicPath(path: string) {
-  return PUBLIC_PREFIXES.some((p) => path === p || path.startsWith(p));
+  return /^\/homologacao\/[^/]+$/.test(path) || PUBLIC_PREFIXES.some((p) => path === p || path.startsWith(p));
 }
 
 export const Route = createRootRoute({
