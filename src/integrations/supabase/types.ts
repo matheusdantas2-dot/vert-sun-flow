@@ -150,6 +150,7 @@ export type Database = {
           cep: string | null
           cidade: string | null
           concessionaria: string | null
+          consentimento_whatsapp: boolean | null
           consultor_id: string | null
           consumo_medio: number | null
           created_at: string
@@ -161,6 +162,7 @@ export type Database = {
           nome: string
           numero: string | null
           observacoes: string | null
+          opt_out: boolean
           origem: string
           rede: string | null
           rua: string | null
@@ -180,6 +182,7 @@ export type Database = {
           cep?: string | null
           cidade?: string | null
           concessionaria?: string | null
+          consentimento_whatsapp?: boolean | null
           consultor_id?: string | null
           consumo_medio?: number | null
           created_at?: string
@@ -191,6 +194,7 @@ export type Database = {
           nome: string
           numero?: string | null
           observacoes?: string | null
+          opt_out?: boolean
           origem?: string
           rede?: string | null
           rua?: string | null
@@ -209,6 +213,7 @@ export type Database = {
           cep?: string | null
           cidade?: string | null
           concessionaria?: string | null
+          consentimento_whatsapp?: boolean | null
           consultor_id?: string | null
           consumo_medio?: number | null
           created_at?: string
@@ -220,6 +225,7 @@ export type Database = {
           nome?: string
           numero?: string | null
           observacoes?: string | null
+          opt_out?: boolean
           origem?: string
           rede?: string | null
           rua?: string | null
@@ -435,6 +441,40 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      eventos: {
+        Row: {
+          criado_em: string
+          entidade: string
+          entidade_id: string | null
+          id: number
+          payload: NonNullable<Json>
+          processado_em: string | null
+          tentativas: number
+          tipo: string
+        }
+        ComputedFields: never
+        Insert: {
+          criado_em?: string
+          entidade: string
+          entidade_id?: string | null
+          id?: number
+          payload?: NonNullable<Json>
+          processado_em?: string | null
+          tentativas?: number
+          tipo: string
+        }
+        Update: {
+          criado_em?: string
+          entidade?: string
+          entidade_id?: string | null
+          id?: number
+          payload?: NonNullable<Json>
+          processado_em?: string | null
+          tentativas?: number
+          tipo?: string
+        }
+        Relationships: []
       }
       homologacoes: {
         Row: {
@@ -1178,6 +1218,15 @@ export type Database = {
       homologacao_publica: { Args: { p_token: string }; Returns: Json }
       homologacao_token_valido: { Args: { p_token: string }; Returns: boolean }
       is_staff: { Args: { _user_id: string }; Returns: boolean }
+      registrar_evento: {
+        Args: {
+          p_entidade: string
+          p_id: string
+          p_payload: Json
+          p_tipo: string
+        }
+        Returns: undefined
+      }
       sincronizar_card_com_propostas: {
         Args: { p_cliente_id: string }
         Returns: undefined
