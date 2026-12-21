@@ -29,6 +29,7 @@ import { Route as PipelineIndexRouteImport } from './routes/pipeline.index'
 import { Route as PropostasIndexRouteImport } from './routes/propostas.index'
 import { Route as PropostasIdRouteImport } from './routes/propostas.$id'
 import { Route as PropostasNovaRouteImport } from './routes/propostas.nova'
+import { Route as ApiPublicEventosPendentesRouteImport } from './routes/api/public/eventos-pendentes'
 import { Route as ClienteAcompanhamentoTokenRouteImport } from './routes/cliente.acompanhamento.$token'
 import { Route as PipelineCardCardIdRouteImport } from './routes/pipeline.card.$cardId'
 import { Route as ApiPublicPTokenRouteImport } from './routes/api/public/p.$token'
@@ -133,6 +134,12 @@ const PropostasNovaRoute = PropostasNovaRouteImport.update({
   path: '/propostas/nova',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicEventosPendentesRoute =
+  ApiPublicEventosPendentesRouteImport.update({
+    id: '/api/public/eventos-pendentes',
+    path: '/api/public/eventos-pendentes',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ClienteAcompanhamentoTokenRoute =
   ClienteAcompanhamentoTokenRouteImport.update({
     id: '/cliente/acompanhamento/$token',
@@ -171,6 +178,7 @@ export interface FileRoutesByFullPath {
   '/clientes/': typeof ClientesIndexRoute
   '/pipeline/': typeof PipelineIndexRoute
   '/propostas/': typeof PropostasIndexRoute
+  '/api/public/eventos-pendentes': typeof ApiPublicEventosPendentesRoute
   '/cliente/acompanhamento/$token': typeof ClienteAcompanhamentoTokenRoute
   '/pipeline/card/$cardId': typeof PipelineCardCardIdRoute
   '/api/public/p/$token': typeof ApiPublicPTokenRoute
@@ -195,6 +203,7 @@ export interface FileRoutesByTo {
   '/clientes': typeof ClientesIndexRoute
   '/pipeline': typeof PipelineIndexRoute
   '/propostas': typeof PropostasIndexRoute
+  '/api/public/eventos-pendentes': typeof ApiPublicEventosPendentesRoute
   '/cliente/acompanhamento/$token': typeof ClienteAcompanhamentoTokenRoute
   '/pipeline/card/$cardId': typeof PipelineCardCardIdRoute
   '/api/public/p/$token': typeof ApiPublicPTokenRoute
@@ -221,6 +230,7 @@ export interface FileRoutesById {
   '/clientes/': typeof ClientesIndexRoute
   '/pipeline/': typeof PipelineIndexRoute
   '/propostas/': typeof PropostasIndexRoute
+  '/api/public/eventos-pendentes': typeof ApiPublicEventosPendentesRoute
   '/cliente/acompanhamento/$token': typeof ClienteAcompanhamentoTokenRoute
   '/pipeline/card/$cardId': typeof PipelineCardCardIdRoute
   '/api/public/p/$token': typeof ApiPublicPTokenRoute
@@ -248,6 +258,7 @@ export interface FileRouteTypes {
     | '/clientes/'
     | '/pipeline/'
     | '/propostas/'
+    | '/api/public/eventos-pendentes'
     | '/cliente/acompanhamento/$token'
     | '/pipeline/card/$cardId'
     | '/api/public/p/$token'
@@ -272,6 +283,7 @@ export interface FileRouteTypes {
     | '/clientes'
     | '/pipeline'
     | '/propostas'
+    | '/api/public/eventos-pendentes'
     | '/cliente/acompanhamento/$token'
     | '/pipeline/card/$cardId'
     | '/api/public/p/$token'
@@ -297,6 +309,7 @@ export interface FileRouteTypes {
     | '/clientes/'
     | '/pipeline/'
     | '/propostas/'
+    | '/api/public/eventos-pendentes'
     | '/cliente/acompanhamento/$token'
     | '/pipeline/card/$cardId'
     | '/api/public/p/$token'
@@ -322,6 +335,7 @@ export interface RootRouteChildren {
   PropostasNovaRoute: typeof PropostasNovaRoute
   ClientesIndexRoute: typeof ClientesIndexRoute
   PropostasIndexRoute: typeof PropostasIndexRoute
+  ApiPublicEventosPendentesRoute: typeof ApiPublicEventosPendentesRoute
   ClienteAcompanhamentoTokenRoute: typeof ClienteAcompanhamentoTokenRoute
   ApiPublicPTokenRoute: typeof ApiPublicPTokenRoute
 }
@@ -468,6 +482,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PropostasNovaRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/eventos-pendentes': {
+      id: '/api/public/eventos-pendentes'
+      path: '/api/public/eventos-pendentes'
+      fullPath: '/api/public/eventos-pendentes'
+      preLoaderRoute: typeof ApiPublicEventosPendentesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/cliente/acompanhamento/$token': {
       id: '/cliente/acompanhamento/$token'
       path: '/cliente/acompanhamento/$token'
@@ -526,6 +547,7 @@ const rootRouteChildren: RootRouteChildren = {
   PropostasNovaRoute: PropostasNovaRoute,
   ClientesIndexRoute: ClientesIndexRoute,
   PropostasIndexRoute: PropostasIndexRoute,
+  ApiPublicEventosPendentesRoute: ApiPublicEventosPendentesRoute,
   ClienteAcompanhamentoTokenRoute: ClienteAcompanhamentoTokenRoute,
   ApiPublicPTokenRoute: ApiPublicPTokenRoute,
 }
