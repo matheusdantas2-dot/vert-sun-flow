@@ -14,7 +14,7 @@ export type StageId =
 
 export type ClienteSegmento = "residencial" | "comercial" | "agronegocio" | "industrial";
 export type ClienteTipo = "pf" | "pj";
-export type LeadOrigem = "trafego" | "indicacao" | "prospeccao" | "reativacao" | "licitacao";
+export type LeadOrigem = "trafego" | "indicacao" | "prospeccao" | "reativacao" | "licitacao" | "whatsapp";
 export type RedeTipo = "monofasico" | "bifasico" | "trifasico";
 
 export interface Cliente {
@@ -263,6 +263,7 @@ export const ORIGEM_LABEL: Record<LeadOrigem, string> = {
   prospeccao: "Prospecção Ativa",
   reativacao: "Reativação",
   licitacao: "Licitação Pública",
+  whatsapp: "WhatsApp",
 };
 
 export const STATUS_PROPOSTA_LABEL: Record<PropostaStatus, string> = {

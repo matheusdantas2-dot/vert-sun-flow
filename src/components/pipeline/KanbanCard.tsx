@@ -15,6 +15,7 @@ const ORIGEM_ICON = {
   prospeccao: Phone,
   reativacao: Repeat,
   licitacao: Briefcase,
+  whatsapp: MessageCircle,
 };
 
 export function KanbanCard({

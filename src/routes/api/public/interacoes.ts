@@ -43,6 +43,25 @@ export const Route = createFileRoute("/api/public/interacoes")({
 
         const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
 
+        const { data: cliente, error: clienteError } = await supabaseAdmin
+          .from("clientes")
+          .select("id")
+          .eq("id", parsed.data.cliente_id)
+          .maybeSingle();
+
+        if (clienteError) {
+          return Response.json(
+            { erro: "Não foi possível verificar o cliente.", detalhe: clienteError.message },
+            { status: 500, headers: { "Cache-Control": "no-store" } },
+          );
+        }
+        if (!cliente) {
+          return Response.json(
+            { erro: "Cliente não encontrado." },
+            { status: 404, headers: { "Cache-Control": "no-store" } },
+          );
+        }
+
         const { data, error } = await supabaseAdmin
           .from("interacoes")
           .insert({

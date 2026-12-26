@@ -198,6 +198,7 @@ function Pipeline() {
           <option value="prospeccao">Prospecção</option>
           <option value="reativacao">Reativação</option>
           <option value="licitacao">Licitação</option>
+          <option value="whatsapp">WhatsApp</option>
         </select>
         {(filterConsultor || filterSeg || filterOrigem || busca) && (
           <button

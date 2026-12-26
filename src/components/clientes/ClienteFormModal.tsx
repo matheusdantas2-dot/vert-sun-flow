@@ -170,7 +170,7 @@ export function ClienteFormModal({
         <h3 className="font-semibold text-sm mb-3 text-vert">Classificação</h3>
         <div className="grid grid-cols-2 md:grid-cols-2 gap-3 mb-5">
           <Field label="Segmento"><select className={inp} value={data.segmento} onChange={(e) => setData({ ...data, segmento: e.target.value as Cliente["segmento"] })}><option value="residencial">Residencial</option><option value="comercial">Comercial</option><option value="agronegocio">Agronegócio</option><option value="industrial">Industrial</option></select></Field>
-          <Field label="Origem do lead"><select className={inp} value={data.origem} onChange={(e) => setData({ ...data, origem: e.target.value as Cliente["origem"] })}><option value="trafego">Tráfego Pago</option><option value="indicacao">Indicação</option><option value="prospeccao">Prospecção Ativa</option><option value="reativacao">Reativação</option><option value="licitacao">Licitação Pública</option></select></Field>
+          <Field label="Origem do lead"><select className={inp} value={data.origem} onChange={(e) => setData({ ...data, origem: e.target.value as Cliente["origem"] })}><option value="trafego">Tráfego Pago</option><option value="indicacao">Indicação</option><option value="prospeccao">Prospecção Ativa</option><option value="reativacao">Reativação</option><option value="licitacao">Licitação Pública</option><option value="whatsapp">WhatsApp</option></select></Field>
         </div>
 
         <h3 className="font-semibold text-sm mb-3 text-vert">Dados energéticos</h3>

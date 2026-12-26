@@ -103,6 +103,7 @@ export function NovoCardModal({ open, onClose }: { open: boolean; onClose: () =>
                 <option value="prospeccao">Prospecção</option>
                 <option value="reativacao">Reativação</option>
                 <option value="licitacao">Licitação</option>
+                <option value="whatsapp">WhatsApp</option>
               </select>
             </label>
             <label className="block">
