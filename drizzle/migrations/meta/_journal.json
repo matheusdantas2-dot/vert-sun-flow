@@ -22,6 +22,13 @@
       "when": 1797803260747,
       "tag": "0002_homologacao_fechar_acesso",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1798399047374,
+      "tag": "0003_clientes_optout_e_handoff",
+      "breakpoints": true
     }
   ]
 }

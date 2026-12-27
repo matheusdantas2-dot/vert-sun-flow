@@ -38,6 +38,9 @@ import { Route as ApiPublicClienteIdRouteImport } from './routes/api/public/clie
 import { Route as ApiPublicEventosIdRouteImport } from './routes/api/public/eventos.$id'
 import { Route as ApiPublicPTokenRouteImport } from './routes/api/public/p.$token'
 import { Route as ApiPublicClienteIdContatoWhatsappRouteImport } from './routes/api/public/cliente.$id.contato-whatsapp'
+import { Route as ApiPublicClienteIdHandoffRouteImport } from './routes/api/public/cliente.$id.handoff'
+import { Route as ApiPublicClienteIdInteracoesRouteImport } from './routes/api/public/cliente.$id.interacoes'
+import { Route as ApiPublicClienteIdOptOutRouteImport } from './routes/api/public/cliente.$id.opt-out'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -187,6 +190,24 @@ const ApiPublicClienteIdContatoWhatsappRoute =
     path: '/contato-whatsapp',
     getParentRoute: () => ApiPublicClienteIdRoute,
   } as any)
+const ApiPublicClienteIdHandoffRoute =
+  ApiPublicClienteIdHandoffRouteImport.update({
+    id: '/handoff',
+    path: '/handoff',
+    getParentRoute: () => ApiPublicClienteIdRoute,
+  } as any)
+const ApiPublicClienteIdInteracoesRoute =
+  ApiPublicClienteIdInteracoesRouteImport.update({
+    id: '/interacoes',
+    path: '/interacoes',
+    getParentRoute: () => ApiPublicClienteIdRoute,
+  } as any)
+const ApiPublicClienteIdOptOutRoute =
+  ApiPublicClienteIdOptOutRouteImport.update({
+    id: '/opt-out',
+    path: '/opt-out',
+    getParentRoute: () => ApiPublicClienteIdRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -218,6 +239,9 @@ export interface FileRoutesByFullPath {
   '/api/public/eventos/$id': typeof ApiPublicEventosIdRoute
   '/api/public/p/$token': typeof ApiPublicPTokenRoute
   '/api/public/cliente/$id/contato-whatsapp': typeof ApiPublicClienteIdContatoWhatsappRoute
+  '/api/public/cliente/$id/handoff': typeof ApiPublicClienteIdHandoffRoute
+  '/api/public/cliente/$id/interacoes': typeof ApiPublicClienteIdInteracoesRoute
+  '/api/public/cliente/$id/opt-out': typeof ApiPublicClienteIdOptOutRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -248,6 +272,9 @@ export interface FileRoutesByTo {
   '/api/public/eventos/$id': typeof ApiPublicEventosIdRoute
   '/api/public/p/$token': typeof ApiPublicPTokenRoute
   '/api/public/cliente/$id/contato-whatsapp': typeof ApiPublicClienteIdContatoWhatsappRoute
+  '/api/public/cliente/$id/handoff': typeof ApiPublicClienteIdHandoffRoute
+  '/api/public/cliente/$id/interacoes': typeof ApiPublicClienteIdInteracoesRoute
+  '/api/public/cliente/$id/opt-out': typeof ApiPublicClienteIdOptOutRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -280,6 +307,9 @@ export interface FileRoutesById {
   '/api/public/eventos/$id': typeof ApiPublicEventosIdRoute
   '/api/public/p/$token': typeof ApiPublicPTokenRoute
   '/api/public/cliente/$id/contato-whatsapp': typeof ApiPublicClienteIdContatoWhatsappRoute
+  '/api/public/cliente/$id/handoff': typeof ApiPublicClienteIdHandoffRoute
+  '/api/public/cliente/$id/interacoes': typeof ApiPublicClienteIdInteracoesRoute
+  '/api/public/cliente/$id/opt-out': typeof ApiPublicClienteIdOptOutRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -313,6 +343,9 @@ export interface FileRouteTypes {
     | '/api/public/eventos/$id'
     | '/api/public/p/$token'
     | '/api/public/cliente/$id/contato-whatsapp'
+    | '/api/public/cliente/$id/handoff'
+    | '/api/public/cliente/$id/interacoes'
+    | '/api/public/cliente/$id/opt-out'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -343,6 +376,9 @@ export interface FileRouteTypes {
     | '/api/public/eventos/$id'
     | '/api/public/p/$token'
     | '/api/public/cliente/$id/contato-whatsapp'
+    | '/api/public/cliente/$id/handoff'
+    | '/api/public/cliente/$id/interacoes'
+    | '/api/public/cliente/$id/opt-out'
   id:
     | '__root__'
     | '/'
@@ -374,6 +410,9 @@ export interface FileRouteTypes {
     | '/api/public/eventos/$id'
     | '/api/public/p/$token'
     | '/api/public/cliente/$id/contato-whatsapp'
+    | '/api/public/cliente/$id/handoff'
+    | '/api/public/cliente/$id/interacoes'
+    | '/api/public/cliente/$id/opt-out'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -610,6 +649,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicClienteIdContatoWhatsappRouteImport
       parentRoute: typeof ApiPublicClienteIdRoute
     }
+    '/api/public/cliente/$id/handoff': {
+      id: '/api/public/cliente/$id/handoff'
+      path: '/handoff'
+      fullPath: '/api/public/cliente/$id/handoff'
+      preLoaderRoute: typeof ApiPublicClienteIdHandoffRouteImport
+      parentRoute: typeof ApiPublicClienteIdRoute
+    }
+    '/api/public/cliente/$id/interacoes': {
+      id: '/api/public/cliente/$id/interacoes'
+      path: '/interacoes'
+      fullPath: '/api/public/cliente/$id/interacoes'
+      preLoaderRoute: typeof ApiPublicClienteIdInteracoesRouteImport
+      parentRoute: typeof ApiPublicClienteIdRoute
+    }
+    '/api/public/cliente/$id/opt-out': {
+      id: '/api/public/cliente/$id/opt-out'
+      path: '/opt-out'
+      fullPath: '/api/public/cliente/$id/opt-out'
+      preLoaderRoute: typeof ApiPublicClienteIdOptOutRouteImport
+      parentRoute: typeof ApiPublicClienteIdRoute
+    }
   }
 }
 
@@ -629,11 +689,17 @@ const PipelineRouteWithChildren = PipelineRoute._addFileChildren(
 
 interface ApiPublicClienteIdRouteChildren {
   ApiPublicClienteIdContatoWhatsappRoute: typeof ApiPublicClienteIdContatoWhatsappRoute
+  ApiPublicClienteIdHandoffRoute: typeof ApiPublicClienteIdHandoffRoute
+  ApiPublicClienteIdInteracoesRoute: typeof ApiPublicClienteIdInteracoesRoute
+  ApiPublicClienteIdOptOutRoute: typeof ApiPublicClienteIdOptOutRoute
 }
 
 const ApiPublicClienteIdRouteChildren: ApiPublicClienteIdRouteChildren = {
   ApiPublicClienteIdContatoWhatsappRoute:
     ApiPublicClienteIdContatoWhatsappRoute,
+  ApiPublicClienteIdHandoffRoute: ApiPublicClienteIdHandoffRoute,
+  ApiPublicClienteIdInteracoesRoute: ApiPublicClienteIdInteracoesRoute,
+  ApiPublicClienteIdOptOutRoute: ApiPublicClienteIdOptOutRoute,
 }
 
 const ApiPublicClienteIdRouteWithChildren =

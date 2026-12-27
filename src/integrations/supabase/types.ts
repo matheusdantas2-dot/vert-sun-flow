@@ -145,6 +145,7 @@ export type Database = {
       }
       clientes: {
         Row: {
+          aguardando_atendimento_humano: boolean
           ativo: boolean
           bairro: string | null
           cep: string | null
@@ -163,6 +164,7 @@ export type Database = {
           numero: string | null
           observacoes: string | null
           opt_out: boolean
+          opt_out_em: string | null
           origem: string
           rede: string | null
           rua: string | null
@@ -177,6 +179,7 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          aguardando_atendimento_humano?: boolean
           ativo?: boolean
           bairro?: string | null
           cep?: string | null
@@ -195,6 +198,7 @@ export type Database = {
           numero?: string | null
           observacoes?: string | null
           opt_out?: boolean
+          opt_out_em?: string | null
           origem?: string
           rede?: string | null
           rua?: string | null
@@ -208,6 +212,7 @@ export type Database = {
           whatsapp?: string | null
         }
         Update: {
+          aguardando_atendimento_humano?: boolean
           ativo?: boolean
           bairro?: string | null
           cep?: string | null
@@ -226,6 +231,7 @@ export type Database = {
           numero?: string | null
           observacoes?: string | null
           opt_out?: boolean
+          opt_out_em?: string | null
           origem?: string
           rede?: string | null
           rua?: string | null
