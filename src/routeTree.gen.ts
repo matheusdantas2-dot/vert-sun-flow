@@ -33,10 +33,13 @@ import { Route as ApiPublicAtividadesRouteImport } from './routes/api/public/ati
 import { Route as ApiPublicClientesRouteImport } from './routes/api/public/clientes'
 import { Route as ApiPublicEventosPendentesRouteImport } from './routes/api/public/eventos-pendentes'
 import { Route as ApiPublicInteracoesRouteImport } from './routes/api/public/interacoes'
+import { Route as ApiPublicOportunidadesRouteImport } from './routes/api/public/oportunidades'
+import { Route as ApiPublicPipelinesRouteImport } from './routes/api/public/pipelines'
 import { Route as ClienteAcompanhamentoTokenRouteImport } from './routes/cliente.acompanhamento.$token'
 import { Route as PipelineCardCardIdRouteImport } from './routes/pipeline.card.$cardId'
 import { Route as ApiPublicClienteIdRouteImport } from './routes/api/public/cliente.$id'
 import { Route as ApiPublicEventosIdRouteImport } from './routes/api/public/eventos.$id'
+import { Route as ApiPublicOportunidadeEtapaRouteImport } from './routes/api/public/oportunidade..etapa'
 import { Route as ApiPublicPTokenRouteImport } from './routes/api/public/p.$token'
 import { Route as ApiPublicClienteIdContatoWhatsappRouteImport } from './routes/api/public/cliente.$id.contato-whatsapp'
 import { Route as ApiPublicClienteIdHandoffRouteImport } from './routes/api/public/cliente.$id.handoff'
@@ -164,6 +167,16 @@ const ApiPublicInteracoesRoute = ApiPublicInteracoesRouteImport.update({
   path: '/api/public/interacoes',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicOportunidadesRoute = ApiPublicOportunidadesRouteImport.update({
+  id: '/api/public/oportunidades',
+  path: '/api/public/oportunidades',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicPipelinesRoute = ApiPublicPipelinesRouteImport.update({
+  id: '/api/public/pipelines',
+  path: '/api/public/pipelines',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ClienteAcompanhamentoTokenRoute =
   ClienteAcompanhamentoTokenRouteImport.update({
     id: '/cliente/acompanhamento/$token',
@@ -185,6 +198,12 @@ const ApiPublicEventosIdRoute = ApiPublicEventosIdRouteImport.update({
   path: '/api/public/eventos/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicOportunidadeEtapaRoute =
+  ApiPublicOportunidadeEtapaRouteImport.update({
+    id: '/api/public/oportunidade/etapa',
+    path: '/api/public/oportunidade/etapa',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiPublicPTokenRoute = ApiPublicPTokenRouteImport.update({
   id: '/api/public/p/$token',
   path: '/api/public/p/$token',
@@ -240,10 +259,13 @@ export interface FileRoutesByFullPath {
   '/api/public/clientes': typeof ApiPublicClientesRoute
   '/api/public/eventos-pendentes': typeof ApiPublicEventosPendentesRoute
   '/api/public/interacoes': typeof ApiPublicInteracoesRoute
+  '/api/public/oportunidades': typeof ApiPublicOportunidadesRoute
+  '/api/public/pipelines': typeof ApiPublicPipelinesRoute
   '/cliente/acompanhamento/$token': typeof ClienteAcompanhamentoTokenRoute
   '/pipeline/card/$cardId': typeof PipelineCardCardIdRoute
   '/api/public/cliente/$id': typeof ApiPublicClienteIdRouteWithChildren
   '/api/public/eventos/$id': typeof ApiPublicEventosIdRoute
+  '/api/public/oportunidade/etapa': typeof ApiPublicOportunidadeEtapaRoute
   '/api/public/p/$token': typeof ApiPublicPTokenRoute
   '/api/public/cliente/$id/contato-whatsapp': typeof ApiPublicClienteIdContatoWhatsappRoute
   '/api/public/cliente/$id/handoff': typeof ApiPublicClienteIdHandoffRoute
@@ -274,10 +296,13 @@ export interface FileRoutesByTo {
   '/api/public/clientes': typeof ApiPublicClientesRoute
   '/api/public/eventos-pendentes': typeof ApiPublicEventosPendentesRoute
   '/api/public/interacoes': typeof ApiPublicInteracoesRoute
+  '/api/public/oportunidades': typeof ApiPublicOportunidadesRoute
+  '/api/public/pipelines': typeof ApiPublicPipelinesRoute
   '/cliente/acompanhamento/$token': typeof ClienteAcompanhamentoTokenRoute
   '/pipeline/card/$cardId': typeof PipelineCardCardIdRoute
   '/api/public/cliente/$id': typeof ApiPublicClienteIdRouteWithChildren
   '/api/public/eventos/$id': typeof ApiPublicEventosIdRoute
+  '/api/public/oportunidade/etapa': typeof ApiPublicOportunidadeEtapaRoute
   '/api/public/p/$token': typeof ApiPublicPTokenRoute
   '/api/public/cliente/$id/contato-whatsapp': typeof ApiPublicClienteIdContatoWhatsappRoute
   '/api/public/cliente/$id/handoff': typeof ApiPublicClienteIdHandoffRoute
@@ -310,10 +335,13 @@ export interface FileRoutesById {
   '/api/public/clientes': typeof ApiPublicClientesRoute
   '/api/public/eventos-pendentes': typeof ApiPublicEventosPendentesRoute
   '/api/public/interacoes': typeof ApiPublicInteracoesRoute
+  '/api/public/oportunidades': typeof ApiPublicOportunidadesRoute
+  '/api/public/pipelines': typeof ApiPublicPipelinesRoute
   '/cliente/acompanhamento/$token': typeof ClienteAcompanhamentoTokenRoute
   '/pipeline/card/$cardId': typeof PipelineCardCardIdRoute
   '/api/public/cliente/$id': typeof ApiPublicClienteIdRouteWithChildren
   '/api/public/eventos/$id': typeof ApiPublicEventosIdRoute
+  '/api/public/oportunidade/etapa': typeof ApiPublicOportunidadeEtapaRoute
   '/api/public/p/$token': typeof ApiPublicPTokenRoute
   '/api/public/cliente/$id/contato-whatsapp': typeof ApiPublicClienteIdContatoWhatsappRoute
   '/api/public/cliente/$id/handoff': typeof ApiPublicClienteIdHandoffRoute
@@ -347,10 +375,13 @@ export interface FileRouteTypes {
     | '/api/public/clientes'
     | '/api/public/eventos-pendentes'
     | '/api/public/interacoes'
+    | '/api/public/oportunidades'
+    | '/api/public/pipelines'
     | '/cliente/acompanhamento/$token'
     | '/pipeline/card/$cardId'
     | '/api/public/cliente/$id'
     | '/api/public/eventos/$id'
+    | '/api/public/oportunidade/etapa'
     | '/api/public/p/$token'
     | '/api/public/cliente/$id/contato-whatsapp'
     | '/api/public/cliente/$id/handoff'
@@ -381,10 +412,13 @@ export interface FileRouteTypes {
     | '/api/public/clientes'
     | '/api/public/eventos-pendentes'
     | '/api/public/interacoes'
+    | '/api/public/oportunidades'
+    | '/api/public/pipelines'
     | '/cliente/acompanhamento/$token'
     | '/pipeline/card/$cardId'
     | '/api/public/cliente/$id'
     | '/api/public/eventos/$id'
+    | '/api/public/oportunidade/etapa'
     | '/api/public/p/$token'
     | '/api/public/cliente/$id/contato-whatsapp'
     | '/api/public/cliente/$id/handoff'
@@ -416,10 +450,13 @@ export interface FileRouteTypes {
     | '/api/public/clientes'
     | '/api/public/eventos-pendentes'
     | '/api/public/interacoes'
+    | '/api/public/oportunidades'
+    | '/api/public/pipelines'
     | '/cliente/acompanhamento/$token'
     | '/pipeline/card/$cardId'
     | '/api/public/cliente/$id'
     | '/api/public/eventos/$id'
+    | '/api/public/oportunidade/etapa'
     | '/api/public/p/$token'
     | '/api/public/cliente/$id/contato-whatsapp'
     | '/api/public/cliente/$id/handoff'
@@ -451,9 +488,12 @@ export interface RootRouteChildren {
   ApiPublicClientesRoute: typeof ApiPublicClientesRoute
   ApiPublicEventosPendentesRoute: typeof ApiPublicEventosPendentesRoute
   ApiPublicInteracoesRoute: typeof ApiPublicInteracoesRoute
+  ApiPublicOportunidadesRoute: typeof ApiPublicOportunidadesRoute
+  ApiPublicPipelinesRoute: typeof ApiPublicPipelinesRoute
   ClienteAcompanhamentoTokenRoute: typeof ClienteAcompanhamentoTokenRoute
   ApiPublicClienteIdRoute: typeof ApiPublicClienteIdRouteWithChildren
   ApiPublicEventosIdRoute: typeof ApiPublicEventosIdRoute
+  ApiPublicOportunidadeEtapaRoute: typeof ApiPublicOportunidadeEtapaRoute
   ApiPublicPTokenRoute: typeof ApiPublicPTokenRoute
 }
 
@@ -627,6 +667,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicInteracoesRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/oportunidades': {
+      id: '/api/public/oportunidades'
+      path: '/api/public/oportunidades'
+      fullPath: '/api/public/oportunidades'
+      preLoaderRoute: typeof ApiPublicOportunidadesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/pipelines': {
+      id: '/api/public/pipelines'
+      path: '/api/public/pipelines'
+      fullPath: '/api/public/pipelines'
+      preLoaderRoute: typeof ApiPublicPipelinesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/cliente/acompanhamento/$token': {
       id: '/cliente/acompanhamento/$token'
       path: '/cliente/acompanhamento/$token'
@@ -653,6 +707,13 @@ declare module '@tanstack/react-router' {
       path: '/api/public/eventos/$id'
       fullPath: '/api/public/eventos/$id'
       preLoaderRoute: typeof ApiPublicEventosIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/oportunidade/etapa': {
+      id: '/api/public/oportunidade/etapa'
+      path: '/api/public/oportunidade/etapa'
+      fullPath: '/api/public/oportunidade/etapa'
+      preLoaderRoute: typeof ApiPublicOportunidadeEtapaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/p/$token': {
@@ -749,9 +810,12 @@ const rootRouteChildren: RootRouteChildren = {
   ApiPublicClientesRoute: ApiPublicClientesRoute,
   ApiPublicEventosPendentesRoute: ApiPublicEventosPendentesRoute,
   ApiPublicInteracoesRoute: ApiPublicInteracoesRoute,
+  ApiPublicOportunidadesRoute: ApiPublicOportunidadesRoute,
+  ApiPublicPipelinesRoute: ApiPublicPipelinesRoute,
   ClienteAcompanhamentoTokenRoute: ClienteAcompanhamentoTokenRoute,
   ApiPublicClienteIdRoute: ApiPublicClienteIdRouteWithChildren,
   ApiPublicEventosIdRoute: ApiPublicEventosIdRoute,
+  ApiPublicOportunidadeEtapaRoute: ApiPublicOportunidadeEtapaRoute,
   ApiPublicPTokenRoute: ApiPublicPTokenRoute,
 }
 export const routeTree = rootRouteImport
