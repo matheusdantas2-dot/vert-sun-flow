@@ -88,9 +88,12 @@ export type Database = {
           consultor_id: string | null
           created_at: string
           dias_na_etapa_desde: string
+          etapa_entrada_em: string | null
+          etapa_id: string | null
           id: string
           motivo_perda: string | null
           origem: string
+          pipeline_id: string | null
           potencia_kwp: number
           proposta_id: string | null
           stage: string
@@ -103,9 +106,12 @@ export type Database = {
           consultor_id?: string | null
           created_at?: string
           dias_na_etapa_desde?: string
+          etapa_entrada_em?: string | null
+          etapa_id?: string | null
           id?: string
           motivo_perda?: string | null
           origem?: string
+          pipeline_id?: string | null
           potencia_kwp?: number
           proposta_id?: string | null
           stage?: string
@@ -117,9 +123,12 @@ export type Database = {
           consultor_id?: string | null
           created_at?: string
           dias_na_etapa_desde?: string
+          etapa_entrada_em?: string | null
+          etapa_id?: string | null
           id?: string
           motivo_perda?: string | null
           origem?: string
+          pipeline_id?: string | null
           potencia_kwp?: number
           proposta_id?: string | null
           stage?: string
@@ -139,6 +148,20 @@ export type Database = {
             columns: ["consultor_id"]
             isOneToOne: false
             referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "cards_pipeline_etapa_id_fkey"
+            columns: ["etapa_id"]
+            isOneToOne: false
+            referencedRelation: "pipeline_etapas"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "cards_pipeline_pipeline_id_fkey"
+            columns: ["pipeline_id"]
+            isOneToOne: false
+            referencedRelation: "pipelines"
             referencedColumns: ["id"]
           },
         ]
@@ -783,6 +806,73 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      pipeline_etapas: {
+        Row: {
+          codigo: string
+          id: string
+          nome: string
+          ordem: number
+          pipeline_id: string
+          prazo_dias: number | null
+          stage_legado: string | null
+          tipo: string
+        }
+        ComputedFields: never
+        Insert: {
+          codigo: string
+          id?: string
+          nome: string
+          ordem: number
+          pipeline_id: string
+          prazo_dias?: number | null
+          stage_legado?: string | null
+          tipo: string
+        }
+        Update: {
+          codigo?: string
+          id?: string
+          nome?: string
+          ordem?: number
+          pipeline_id?: string
+          prazo_dias?: number | null
+          stage_legado?: string | null
+          tipo?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "pipeline_etapas_pipeline_id_fkey"
+            columns: ["pipeline_id"]
+            isOneToOne: false
+            referencedRelation: "pipelines"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      pipelines: {
+        Row: {
+          area: string
+          ativo: boolean
+          criado_em: string
+          id: string
+          nome: string
+        }
+        ComputedFields: never
+        Insert: {
+          area: string
+          ativo?: boolean
+          criado_em?: string
+          id?: string
+          nome: string
+        }
+        Update: {
+          area?: string
+          ativo?: boolean
+          criado_em?: string
+          id?: string
+          nome?: string
+        }
+        Relationships: []
       }
       produtos: {
         Row: {
